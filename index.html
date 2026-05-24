@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>جمعية الوفاء والعطاء للتنمية المجتمعية</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-blue: #1d3d63; /* اللون الأزرق من الشعار */
+            --gold: #cca23a;         /* لون القبة الذهبية */
+            --bg-dark: #0d1b2a;      /* الخلفية الكحلية الداكنة الواضحة */
+            --text-light: #f8fafc;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-dark);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 450px;
+            padding: 30px 24px;
+            text-align: center;
+            box-sizing: border-box;
+        }
+
+        /* زر تغيير اللغة */
+        .lang-switch {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            z-index: 10;
+        }
+        html[dir="ltr"] .lang-switch {
+            right: auto;
+            left: 20px;
+        }
+        .lang-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1.5px solid var(--gold);
+            color: var(--gold);
+            padding: 6px 14px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        .lang-btn:hover {
+            background-color: var(--gold);
+            color: var(--bg-dark);
+        }
+
+        /* الهيدر واللوغو */
+        .profile-img {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            border: 3px solid var(--gold);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+            object-fit: cover;
+            margin-top: 10px;
+            background-color: white;
+        }
+
+        h1 {
+            font-size: 1.35rem;
+            margin: 20px 0 6px 0;
+            color: white;
+            font-weight: 700;
+        }
+
+        .bio {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            color: #cbd5e1;
+            padding: 0 5px;
+        }
+
+        /* كرت معلومات الجمعية */
+        .about-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(204, 162, 58, 0.3);
+            border-radius: 16px;
+            padding: 16px;
+            text-align: right;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+        }
+        html[dir="ltr"] .about-card {
+            text-align: left;
+        }
+        .about-card h3 {
+            margin: 0 0 8px 0;
+            color: var(--gold);
+            font-size: 1.05rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .about-card p {
+            margin: 0;
+            color: #e2e8f0;
+            font-size: 0.88rem;
+            line-height: 1.6;
+        }
+
+        /* الأزرار */
+        .links-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .link-card {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            background-color: white;
+            color: var(--primary-blue);
+            text-decoration: none;
+            padding: 18px;
+            border-radius: 16px;
+            font-weight: 600;
+            font-size: 1.05rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            border: 2px solid transparent;
+            transition: all 0.25s ease;
+            cursor: pointer;
+        }
+
+        .link-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--gold);
+            color: var(--gold);
+            background-color: #f8fafc;
+        }
+
+        /* ألوان الأيقونات */
+        .fa-whatsapp { color: #25D366; font-size: 1.4rem; }
+        .fa-telegram { color: #0088cc; font-size: 1.4rem; }
+        .fa-coins { color: #f2a900; font-size: 1.4rem; }
+
+        /* تسيق النافذة المنبثقة (Modal) لحساب بينانس */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(5px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+            z-index: 100;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .modal-box {
+            background: #112233;
+            border: 2px solid var(--gold);
+            border-radius: 24px;
+            width: 100%;
+            max-width: 400px;
+            padding: 24px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+            transform: scale(0.8);
+            transition: transform 0.3s ease;
+            position: relative;
+        }
+        .modal-overlay.active .modal-box {
+            transform: scale(1);
+        }
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: none;
+            border: none;
+            color: #cbd5e1;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        html[dir="ltr"] .close-modal {
+            right: auto;
+            left: 15px;
+        }
+        .close-modal:hover {
+            color: var(--gold);
+        }
+        .modal-box h2 {
+            color: white;
+            font-size: 1.25rem;
+            margin: 10px 0 20px 0;
+        }
+        .qr-code-img {
+            width: 180px;
+            height: 180px;
+            background-color: white;
+            border-radius: 12px;
+            padding: 8px;
+            margin: 0 auto 20px auto;
+            display: block;
+            object-fit: contain;
+        }
+        .wallet-address-container {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 12px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        .wallet-text {
+            color: #e2e8f0;
+            font-size: 0.85rem;
+            word-break: break-all;
+            font-family: monospace;
+            text-align: left;
+            flex-grow: 1;
+        }
+        .copy-btn {
+            background: var(--gold);
+            border: none;
+            color: #0d1b2a;
+            padding: 8px 14px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            transition: 0.2s;
+            white-space: nowrap;
+        }
+        .copy-btn:hover {
+            background-color: #ffd066;
+        }
+
+        footer {
+            margin-top: 50px;
+            font-size: 0.8rem;
+            color: #64748b;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="lang-switch">
+        <button class="lang-btn" onclick="toggleLanguage()">English 🌐</button>
+    </div>
+
+    <div class="container">
+        <img src="imges/oo.jpeg" alt="Wafaa and Ataa" class="profile-img">
+        
+        <h1 id="title">جمعية الوفاء والعطاء للتنمية المجتمعية</h1>
+        <p class="bio" id="bio">مؤسسة خيرية في قطاع غزة، نساند أهلنا في المخيمات ونوفر المساعدات الإغاثية من غذاء ومياه وإيواء بكل شفافية وتوثيق.</p>
+
+        <div class="about-card">
+            <h3 id="about-title"><i class="fas fa-info-circle"></i> عن الجمعية ومصداقيتها</h3>
+            <p id="about-text">تأسست الجمعية في 17 إبريل 2008م، وهي مؤسسة خيرية مرخصة رسمياً من وزارة الداخلية بالسلطة الوطنية الفلسطينية وفقاً لأحكام قانون الجمعيات الخيرية والهيئات الأهلية رقم (1) لسنة 2000م. تهدف الجمعية إلى تنسيق وتنفيذ المشاريع الإغاثية والتنموية، وتقديم المساعدات العاجلة للنازحين وفي مراكز الإيواء بقطاع غزة.</p>
+        </div>
+
+        <div class="links-wrapper">
+            <a href="https://wa.me/message/NU4X2MOM3QNKO1" class="link-card" target="_blank">
+                <i class="fab fa-whatsapp"></i>
+                <span id="btn-whatsapp">للاستفسار والتبرع المباشر (واتساب)</span>
+            </a>
+
+            <a href="https://t.me/wafaa_ataa_society" class="link-card" target="_blank">
+                <i class="fab fa-telegram"></i>
+                <span id="btn-telegram">قناة التوثيق الميداني (تليغرام)</span>
+            </a>
+
+            <div class="link-card" onclick="openBinanceModal()">
+                <i class="fas fa-coins"></i>
+                <span id="btn-binance">التبرع عبر العملات الرقمية (Binance Pay)</span>
+            </div>
+        </div>
+
+        <footer>
+            <p>&copy; 2026 Wafaa & Ataa Society</p>
+        </footer>
+    </div>
+
+    <div class="modal-overlay" id="binanceModal" onclick="closeBinanceModal(event)">
+        <div class="modal-box" onclick="event.stopPropagation()">
+            <button class="close-modal" onclick="closeBinanceModalForce()">&times;</button>
+            <h2 id="modal-title">التبرع عبر Binance Pay</h2>
+            
+            <img src="imges/WhatsApp Image 2026-05-24 at 6.22.57 PM.jpeg" alt="Binance QR Code" class="qr-code-img" id="modal-qr">
+            
+            <div class="wallet-address-container">
+                <span class="wallet-text" id="wallet-address">TKtm2FXW6FfrsVJAKjbT3cH6EWVK9ZbSM7</span>
+                <button class="copy-btn" onclick="copyWalletAddress()" id="btn-copy">
+                    <i class="fas fa-copy"></i> <span>نسخ</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentLang = 'ar';
+        
+        const data = {
+            ar: {
+                title: "جمعية الوفاء والعطاء للتنمية المجتمعية",
+                bio: "مؤسسة خيرية في قطاع غزة، نساند أهلنا في المخيمات ونوفر المساعدات الإغاثية من غذاء ومياه وإيواء بكل شفافية وتوثيق.",
+                aboutTitle: "<i class='fas fa-info-circle'></i> عن الجمعية ومصداقيتها",
+                aboutText: "تأسست الجمعية في 17 إبريل 2008م، وهي مؤسسة خيرية مرخصة رسمياً من وزارة الداخلية بالسلطة الوطنية الفلسطينية وفقاً لأحكام قانون الجمعيات الخيرية والهيئات الأهلية رقم (1) لسنة 2000م. تهدف الجمعية إلى تنسيق وتنفيذ المشاريع الإغاثية والتنموية، وتقديم المساعدات العاجلة للنازحين وفي مراكز الإيواء بقطاع غزة.",
+                whatsapp: "للاستفسار والتبرع المباشر (واتساب)",
+                telegram: "قناة التوثيق الميداني (تليغرام)",
+                binance: "التبرع عبر العملات الرقمية (Binance Pay)",
+                modalTitle: "التبرع عبر Binance Pay",
+                copyText: "نسخ",
+                copiedText: "تم النسخ!",
+                btnLang: "English 🌐",
+                dir: "rtl",
+                langAttr: "ar"
+            },
+            en: {
+                title: "Wafaa and Ataa Society",
+                bio: "A non-profit organization in Gaza, supporting displaced families in camps by providing essential relief food, water, and shelter with full transparency.",
+                aboutTitle: "<i class='fas fa-info-circle'></i> About & Legal Status",
+                aboutText: "Established on April 17, 2008, the society is officially licensed by the Ministry of Interior of the Palestinian National Authority under the Charitable Societies and Community Organizations Law No. (1) of 2000. We aim to coordinate relief projects, support displaced families, and provide urgent aid to shelter centers in Gaza.",
+                whatsapp: "Inquiries & Direct Donations (WhatsApp)",
+                telegram: "Field Documentation Channel (Telegram)",
+                binance: "Donate via Crypto (Binance Pay / USDT)",
+                modalTitle: "Donate via Binance Pay",
+                copyText: "Copy",
+                copiedText: "Copied!",
+                btnLang: "العربية 🌐",
+                dir: "ltr",
+                langAttr: "en"
+            }
+        };
+
+        function toggleLanguage() {
+            currentLang = currentLang === 'ar' ? 'en' : 'ar';
+            
+            document.getElementById('title').innerText = data[currentLang].title;
+            document.getElementById('bio').innerText = data[currentLang].bio;
+            document.getElementById('about-title').innerHTML = data[currentLang].aboutTitle;
+            document.getElementById('about-text').innerText = data[currentLang].aboutText;
+            document.getElementById('btn-whatsapp').innerText = data[currentLang].whatsapp;
+            document.getElementById('btn-telegram').innerText = data[currentLang].telegram;
+            document.getElementById('btn-binance').innerText = data[currentLang].binance;
+            document.getElementById('modal-title').innerText = data[currentLang].modalTitle;
+            document.getElementById('btn-copy').querySelector('span').innerText = data[currentLang].copyText;
+            document.querySelector('.lang-btn').innerText = data[currentLang].btnLang;
+            
+            document.documentElement.setAttribute('dir', data[currentLang].dir);
+            document.documentElement.setAttribute('lang', data[currentLang].langAttr);
+        }
+
+        /* دوال تشغيل وإغلاق النافذة المنبثقة */
+        function openBinanceModal() {
+            document.getElementById('binanceModal').classList.add('active');
+        }
+
+        function closeBinanceModal(event) {
+            if(event.target === document.getElementById('binanceModal')) {
+                document.getElementById('binanceModal').classList.remove('active');
+            }
+        }
+
+        function closeBinanceModalForce() {
+            document.getElementById('binanceModal').classList.remove('active');
+        }
+
+        /* دالة نسخ عنوان المحفظة الذكية */
+        function copyWalletAddress() {
+            const addressText = document.getElementById('wallet-address').innerText;
+            navigator.clipboard.writeText(addressText).then(() => {
+                const copyBtnSpan = document.getElementById('btn-copy').querySelector('span');
+                copyBtnSpan.innerText = data[currentLang].copiedText;
+                document.getElementById('btn-copy').style.backgroundColor = "#25D366"; /* يتحول للأخضر عند النسخ */
+                document.getElementById('btn-copy').style.color = "white";
+                
+                setTimeout(() => {
+                    copyBtnSpan.innerText = data[currentLang].copyText;
+                    document.getElementById('btn-copy').style.backgroundColor = "var(--gold)";
+                    document.getElementById('btn-copy').style.color = "#0d1b2a";
+                }, 2000);
+            });
+        }
+    </script>
+</body>
+</html>
